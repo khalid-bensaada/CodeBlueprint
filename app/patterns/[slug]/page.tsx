@@ -6,6 +6,7 @@ import {
   getPatternBySlug,
   getPatterns,
 } from "@/data/queries";
+import Breadcrumb from "@/components/Breadcrumb";
 
 type PatternPageProps = {
   params: Promise<{ slug: string }>;
@@ -51,6 +52,17 @@ export default async function PatternPage({ params }: PatternPageProps) {
 
   return (
     <article className="mx-auto max-w-3xl space-y-8">
+      <Breadcrumb
+        items={[
+          { name: "Accueil", href: "/" },
+          { name: "Catalogue", href: "/catalogue" },
+          {
+            name: category?.name ?? "",
+            href: `/catalogue/${pattern.category}`,
+          },
+          { name: pattern.name },
+        ]}
+      />
       <header className="space-y-3">
         <Link
           href={`/catalogue/${pattern.category}`}

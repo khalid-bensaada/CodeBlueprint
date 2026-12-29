@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import PatternCard from "@/components/PatternCard";
 import { categories } from "@/data/categories";
 import { getCategoryBySlug, getPatternsByCategory } from "@/data/queries";
+import Breadcrumb from "@/components/Breadcrumb";
 
 type CategoryPageProps = {
   params: Promise<{ category: string }>;
@@ -41,6 +42,13 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
   return (
     <section className="space-y-8">
+      <Breadcrumb
+        items={[
+          { name: "Accueil", href: "/" },
+          { name: "Catalogue", href: "/catalogue" },
+          { name: category.name },
+        ]}
+      />
       <header className="space-y-2">
         <h1 className="font-display text-3xl font-bold text-foreground">
           {category.name}
