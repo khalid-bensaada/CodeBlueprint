@@ -121,3 +121,4 @@ export default async function PatternPage({ params }: PatternPageProps) {
     </article>
   );
 }
+
