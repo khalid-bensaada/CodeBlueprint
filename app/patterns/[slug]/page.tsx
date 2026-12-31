@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import Breadcrumb from "@/components/Breadcrumb";
 import {
   getCategoryBySlug,
   getPatternBySlug,
   getPatterns,
 } from "@/data/queries";
-import Breadcrumb from "@/components/Breadcrumb";
+import { openGraphDefaults } from "@/data/site";
 
 type PatternPageProps = {
   params: Promise<{ slug: string }>;
@@ -28,10 +28,21 @@ export async function generateMetadata({
     return {};
   }
 
+  const title = pattern.name;
+  const description = pattern.summary;
+  const url = `/patterns/${pattern.slug}`;
+
   return {
-    title: pattern.name,
-    description: pattern.summary,
-    alternates: { canonical: `/patterns/${pattern.slug}` },
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      ...openGraphDefaults,
+      type: "article",
+      title,
+      description,
+      url,
+    },
   };
 }
 
@@ -64,35 +75,25 @@ export default async function PatternPage({ params }: PatternPageProps) {
         ]}
       />
       <header className="space-y-3">
-        <Link
-          href={`/catalogue/${pattern.category}`}
-          className="text-sm font-medium text-primary"
-        >
-          {category?.name}
-        </Link>
         <h1 className="font-display text-4xl font-bold text-foreground">
           {pattern.name}
         </h1>
         <p className="text-muted">{pattern.summary}</p>
       </header>
-
       <section className="space-y-2">
         <h2 className="font-display text-2xl font-bold">Problème résolu</h2>
         <p>{pattern.problem}</p>
       </section>
-
       <section className="space-y-2">
         <h2 className="font-display text-2xl font-bold">Principe</h2>
         <p>{pattern.principle}</p>
       </section>
-
       <section className="space-y-2">
         <h2 className="font-display text-2xl font-bold">Exemple TypeScript</h2>
         <pre className="overflow-x-auto rounded-lg bg-footer p-4 text-sm text-white">
           <code>{pattern.codeExample}</code>
         </pre>
       </section>
-
       {lists.map((list) => (
         <section key={list.name} className="space-y-2">
           <h2 className="font-display text-2xl font-bold">{list.name}</h2>

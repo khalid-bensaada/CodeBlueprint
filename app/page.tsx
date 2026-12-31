@@ -1,4 +1,23 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { openGraphDefaults } from "@/data/site";
+
+const title = "CodeBlueprint | Découvrez les Design Patterns";
+const description =
+  "Ressources gratuites pour découvrir les Design Patterns avec TypeScript.";
+
+export const metadata: Metadata = {
+  title: { absolute: title },
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    ...openGraphDefaults,
+    type: "website",
+    title,
+    description,
+    url: "/",
+  },
+};
 
 export default function Home() {
   return (
@@ -6,9 +25,7 @@ export default function Home() {
       <h1 className="font-display text-4xl font-bold text-foreground md:text-5xl">
         Découvrez les Design Patterns
       </h1>
-      <p className="max-w-xl text-muted">
-        Ressources gratuites pour découvrir les Design Patterns.
-      </p>
+      <p className="max-w-xl text-muted">{description}</p>
       <Link
         href="/catalogue"
         className="rounded-md bg-primary px-6 py-3 text-sm font-medium text-white"

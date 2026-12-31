@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Breadcrumb from "@/components/Breadcrumb";
 import PatternCard from "@/components/PatternCard";
 import { categories } from "@/data/categories";
 import { getCategoryBySlug, getPatternsByCategory } from "@/data/queries";
-import Breadcrumb from "@/components/Breadcrumb";
+import { openGraphDefaults } from "@/data/site";
 
 type CategoryPageProps = {
   params: Promise<{ category: string }>;
@@ -25,10 +26,21 @@ export async function generateMetadata({
     return {};
   }
 
+  const title = `Patterns ${category.name}`;
+  const description = category.description;
+  const url = `/catalogue/${category.slug}`;
+
   return {
-    title: `Patterns ${category.name}`,
-    description: category.description,
-    alternates: { canonical: `/catalogue/${category.slug}` },
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      ...openGraphDefaults,
+      type: "website",
+      title,
+      description,
+      url,
+    },
   };
 }
 

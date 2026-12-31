@@ -1,12 +1,23 @@
 import type { Metadata } from "next";
 import PatternCard from "@/components/PatternCard";
 import { getPatterns } from "@/data/queries";
+import { openGraphDefaults } from "@/data/site";
+
+const title = "Catalogue";
+const description =
+  "Parcourez les Design Patterns Creational, Structural et Behavioral.";
 
 export const metadata: Metadata = {
-  title: "Catalogue",
-  description:
-    "Parcourez les Design Patterns Creational, Structural et Behavioral.",
+  title,
+  description,
   alternates: { canonical: "/catalogue" },
+  openGraph: {
+    ...openGraphDefaults,
+    type: "website",
+    title,
+    description,
+    url: "/catalogue",
+  },
 };
 
 export default function CataloguePage() {

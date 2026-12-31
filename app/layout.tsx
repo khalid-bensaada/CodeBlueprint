@@ -2,25 +2,28 @@ import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import { openGraphDefaults, siteUrl } from "@/data/site";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-});
-
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-space-grotesk",
 });
 
+const description =
+  "Apprenez les Design Patterns Creational, Structural et Behavioral avec des exemples TypeScript.";
+
 export const metadata: Metadata = {
-  title: {
-    default: "CodeBlueprint",
-    template: "%s | CodeBlueprint",
+  metadataBase: new URL(siteUrl),
+  title: { default: "CodeBlueprint", template: "%s | CodeBlueprint" },
+  description,
+  openGraph: {
+    ...openGraphDefaults,
+    type: "website",
+    title: "CodeBlueprint",
+    description,
   },
-  description:
-    "Apprenez les Design Patterns Creational, Structural et Behavioral avec des exemples TypeScript.",
 };
 
 export default function RootLayout({
