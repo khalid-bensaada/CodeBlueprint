@@ -6,7 +6,7 @@ import {
   getPatternBySlug,
   getPatterns,
 } from "@/data/queries";
-import { openGraphDefaults } from "@/data/site";
+import { openGraphDefaults, siteUrl } from "@/data/site";
 
 type PatternPageProps = {
   params: Promise<{ slug: string }>;
@@ -60,9 +60,23 @@ export default async function PatternPage({ params }: PatternPageProps) {
     { name: "Limites", items: pattern.cons },
     { name: "Cas d’utilisation", items: pattern.useCases },
   ];
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: pattern.name,
+    description: pattern.summary,
+    url: `${siteUrl}/patterns/${pattern.slug}`,
+    inLanguage: "fr",
+  };
 
   return (
     <article className="mx-auto max-w-3xl space-y-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <Breadcrumb
         items={[
           { name: "Accueil", href: "/" },
