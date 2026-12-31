@@ -34,8 +34,18 @@ export default function RootLayout({
   return (
     <html lang="fr" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body className="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
+        <a
+          href="#content"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-20 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-white"
+        >
+          Aller au contenu
+        </a>
         <Header />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-8">
+        <main
+          id="content"
+          tabIndex={-1}
+          className="mx-auto w-full max-w-6xl flex-1 px-6 py-8"
+        >
           {children}
         </main>
         <Footer />

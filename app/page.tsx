@@ -56,7 +56,7 @@ export default function Home() {
           <h2 className="text-center font-display text-2xl font-bold">
             Les trois catégories
           </h2>
-          <ul className="grid gap-6 md:grid-cols-3">
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {categories.map((category) => (
               <li key={category.slug}>
                 <HoverCard>
